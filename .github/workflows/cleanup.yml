@@ -1,22 +1,23 @@
-name : CleanUp workflow
+name: CleanUp workflow
 on:
   push:
     branches:
       - main
   schedule:
     - cron: '0 0 * * 1'
-      workflow_dispatch:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    #logs the number of artifact deleted and cleanup timestamp
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+
       - name: Clean up old artifacts
-        uses: actions/delete-artifact@v2
+        uses: c-hive/gha-remove-artifacts@v1
         with:
-          days: 30
+          age: '30 days'
+
       - name: Log cleanup timestamp
         run: echo "Cleanup completed at $(date)" >> cleanup.log
-
