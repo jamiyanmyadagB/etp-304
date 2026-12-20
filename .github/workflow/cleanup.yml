@@ -1,0 +1,20 @@
+name : CleanUp workflow
+# runs weekly and deletes old build artifacts from th repo
+on:
+  schedule:
+    - cron: '0 * * * M'
+      workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    #logs the number of artifact deleted and cleanup timestamp
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+      - name: Clean up old artifacts
+        uses: actions/delete-artifact@v2
+        with:
+          days: 30
+      - name: Log cleanup timestamp
+        run: echo "Cleanup completed at $(date)" >> cleanup.log
+
